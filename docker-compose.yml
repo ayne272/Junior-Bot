@@ -1,0 +1,8 @@
+version: '3.4'
+
+services:
+  junior.api:
+    image: ${DOCKER_REGISTRY-}juniorapi
+    build:
+      context: .
+      dockerfile: Junior.Api/Dockerfile

@@ -1,0 +1,29 @@
+using Junior.Application.Interfaces;
+using Junior.Infrastructure.Persistence;
+using Junior.Infrastructure.Persistence.Repositories;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+var configuration = builder.Configuration;
+var services = builder.Services;
+
+services.AddControllers();
+services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+services.AddScoped<IDatabase, Database>();
+services.AddScoped<IUsersRepository, UsersRepository>();
+services.AddScoped<IChatsRepository, ChatsRepository>();
+
+services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(IAssemblyMarker).Assembly));
+
+var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await dbContext.Database.MigrateAsync();
+}
+
+app.MapControllers();
+app.Run();
