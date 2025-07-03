@@ -1,5 +1,6 @@
 ﻿using Junior.Application.Interfaces;
 using Junior.Domain.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Junior.Infrastructure.Persistence.Repositories;
 
@@ -9,12 +10,23 @@ public class ChatsRepository(ApplicationDbContext dbContext) : IChatsRepository
 
     public async Task AddAsync(Chat chat, CancellationToken cancellationToken = default)
     {
-        await dbContext.Chats.AddAsync(chat,cancellationToken);
+        await dbContext.Chats.AddAsync(chat, cancellationToken);
     }
 
     public async Task<Chat?> GetByIdAsync(long id, CancellationToken cancellationToken = default)
     {
-        return await dbContext.Chats.FindAsync(id,cancellationToken);
+        return await dbContext.Chats
+            .AsNoTracking()
+            .FirstOrDefaultAsync(c => c.Id == id);
+    }
+
+    public async Task<Chat?> GetByIdWithMembersAsync(long id, CancellationToken cancellationToken = default)
+    {
+        return await dbContext.Chats
+            .AsNoTracking()
+            .Include(c => c.Members)
+            .ThenInclude(m => m.User)
+            .FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
     }
 }
 

@@ -14,7 +14,8 @@ public class CallbackController(
 {
     private readonly IConfiguration configuration = configuration;
     private readonly ILogger<CallbackController> logger = logger;
-    private readonly IMediator mediator = mediator;
+    //private readonly IMediator mediator = mediator;
+    //TODO BackgroundService
 
     [HttpPost]
     public async Task<IActionResult> HandleUpdate([FromBody] GroupUpdate update)
@@ -25,6 +26,7 @@ public class CallbackController(
                 return Ok("ok");
 
             case { Instance: MessageNew messageNew }:
+                await mediator.Send(messageNew);
                 break;
 
         }

@@ -1,5 +1,6 @@
 ﻿using Junior.Application.Interfaces;
 using Junior.Domain.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Junior.Infrastructure.Persistence.Repositories;
 
@@ -14,7 +15,16 @@ public class UsersRepository(ApplicationDbContext dbContext) : IUsersRepository
 
     public async Task<User?> GetByIdAsync(long id, CancellationToken cancellationToken = default)
     {
-        return await dbContext.Users.FindAsync(id, cancellationToken);
+        return await dbContext.Users
+            .FirstOrDefaultAsync(u => u.Id == id);
+    }
+
+    public async Task<User?> GetByIdWithMembershipsAsync(long id, CancellationToken cancellationToken = default)
+    {
+        return await dbContext.Users
+            .Include(u => u.ChatMemberships)
+            .ThenInclude(m => m.Chat)
+            .FirstOrDefaultAsync(u => u.Id == id);
     }
 }
 

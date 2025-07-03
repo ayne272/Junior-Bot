@@ -6,8 +6,8 @@ public class Database(ApplicationDbContext dbContext) : IDatabase
 {
     private readonly ApplicationDbContext dbContext = dbContext;
 
-    public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
-        return dbContext.SaveChangesAsync(cancellationToken);
+        return await dbContext.SaveChangesAsync(cancellationToken);
     }
 }

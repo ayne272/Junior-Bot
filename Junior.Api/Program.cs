@@ -2,6 +2,9 @@ using Junior.Application.Interfaces;
 using Junior.Infrastructure.Persistence;
 using Junior.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
+using VkNet;
+using VkNet.Abstractions;
+using VkNet.Model;
 
 var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
@@ -16,6 +19,12 @@ services.AddScoped<IUsersRepository, UsersRepository>();
 services.AddScoped<IChatsRepository, ChatsRepository>();
 
 services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(IAssemblyMarker).Assembly));
+
+services.AddSingleton<IVkApi>(sp =>{
+    var api = new VkApi();
+    api.Authorize(new ApiAuthParams(){ AccessToken = configuration["Vk:AccessToken"] });
+    return api;
+});
 
 var app = builder.Build();
 
