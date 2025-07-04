@@ -24,7 +24,7 @@ public class CallbackController(
         switch (update)
         {
             case { Type.Value: GroupUpdateType.Confirmation }:
-                return Ok("ok");
+                return Ok(configuration["Vk:ConfirmationCode"]);
 
             case { Instance: MessageNew messageNew }:
                 await taskQueue.EnqueueAsync(new MessageNewRequest(messageNew.Message));

@@ -13,7 +13,7 @@ public class MessageNewHandler(IVkApi vkApi, ILogger<MessageNewHandler> logger)
     private readonly ILogger<MessageNewHandler> logger = logger;
     public Task Handle(MessageNewRequest request, CancellationToken cancellationToken)
     {
-        logger.LogWarning("Request 'MessageNewRequest' accepted for processing.");
+        logger.LogWarning($"Request 'MessageNewRequest' accepted for processing. {request.messageNew.Text}");
         return Task.CompletedTask;
     }
 }

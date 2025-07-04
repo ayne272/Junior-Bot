@@ -13,6 +13,12 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Junior.Application", "Junio
 EndProject
 Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{895906CC-DCB1-4C2C-B8DE-9A3A60A7491C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Junior.Application.Test", "Junior.Application.Test\Junior.Application.Test.csproj", "{61258C31-16FA-4680-8D14-95D3C745DDBA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Junior.Infrastructure.Test", "Junior.Infrastructure.Test\Junior.Infrastructure.Test.csproj", "{6B154F67-A5AC-4ECD-9BE8-0725732325CE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Junior.Domain.Test", "Junior.Domain.Test\Junior.Domain.Test.csproj", "{52D34F28-2BB0-4BCB-BFA1-C5756820E9E2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +45,18 @@ Global
 		{895906CC-DCB1-4C2C-B8DE-9A3A60A7491C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{895906CC-DCB1-4C2C-B8DE-9A3A60A7491C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{895906CC-DCB1-4C2C-B8DE-9A3A60A7491C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{61258C31-16FA-4680-8D14-95D3C745DDBA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{61258C31-16FA-4680-8D14-95D3C745DDBA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{61258C31-16FA-4680-8D14-95D3C745DDBA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{61258C31-16FA-4680-8D14-95D3C745DDBA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B154F67-A5AC-4ECD-9BE8-0725732325CE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B154F67-A5AC-4ECD-9BE8-0725732325CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B154F67-A5AC-4ECD-9BE8-0725732325CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B154F67-A5AC-4ECD-9BE8-0725732325CE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{52D34F28-2BB0-4BCB-BFA1-C5756820E9E2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{52D34F28-2BB0-4BCB-BFA1-C5756820E9E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{52D34F28-2BB0-4BCB-BFA1-C5756820E9E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{52D34F28-2BB0-4BCB-BFA1-C5756820E9E2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
