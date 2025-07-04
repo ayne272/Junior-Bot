@@ -1,21 +1,22 @@
 ﻿namespace Junior.Api.Controllers;
 
+using Junior.Application.Commands;
+using Junior.Application.Interfaces;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using VkNet.Enums.StringEnums;
 using VkNet.Model;
-
+using VkNet.Utils;
 
 [ApiController]
 [Route("api/callback")]
 public class CallbackController(
-    IConfiguration configuration, ILogger<CallbackController> logger, IMediator mediator
+    IConfiguration configuration, ILogger<CallbackController> logger, IBackgroundTaskQueue taskQueue
     ) : ControllerBase
 {
     private readonly IConfiguration configuration = configuration;
     private readonly ILogger<CallbackController> logger = logger;
-    //private readonly IMediator mediator = mediator;
-    //TODO BackgroundService
+    private readonly IBackgroundTaskQueue taskQueue = taskQueue;
 
     [HttpPost]
     public async Task<IActionResult> HandleUpdate([FromBody] GroupUpdate update)
@@ -26,9 +27,8 @@ public class CallbackController(
                 return Ok("ok");
 
             case { Instance: MessageNew messageNew }:
-                await mediator.Send(messageNew);
+                await taskQueue.EnqueueAsync(new MessageNewRequest(messageNew.Message));
                 break;
-
         }
 
         return Ok("ok");

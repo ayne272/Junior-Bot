@@ -1,15 +1,19 @@
 ﻿using MediatR;
+using Microsoft.Extensions.Logging;
 using VkNet.Abstractions;
+using VkNet.Model;
 
 namespace Junior.Application.Commands;
 
-public record MessageNewRequest : IRequest;
-public class MessageNewHandler(IVkApi vkApi) 
+public record MessageNewRequest(Message messageNew) : IRequest;
+public class MessageNewHandler(IVkApi vkApi, ILogger<MessageNewHandler> logger) 
     : IRequestHandler<MessageNewRequest>
 {
     private readonly IVkApi vkApi = vkApi;
+    private readonly ILogger<MessageNewHandler> logger = logger;
     public Task Handle(MessageNewRequest request, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        logger.LogWarning("Request 'MessageNewRequest' accepted for processing.");
+        return Task.CompletedTask;
     }
 }
