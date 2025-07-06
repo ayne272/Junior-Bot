@@ -1,4 +1,4 @@
-﻿namespace Junior.Application.Interfaces;
+﻿namespace Junior.Application.Persistence;
 
 public interface IDatabase
 {

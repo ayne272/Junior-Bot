@@ -1,7 +1,7 @@
 ﻿namespace Junior.Api.Controllers;
 
 using Junior.Application.Commands;
-using Junior.Application.Interfaces;
+using Junior.Application.Services;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using VkNet.Enums.StringEnums;

@@ -1,4 +1,4 @@
-﻿using Junior.Application.Interfaces;
+﻿using Junior.Application.Persistence;
 
 namespace Junior.Infrastructure.Persistence;
 

@@ -11,8 +11,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Junior.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250702183429_AddedEmail")]
-    partial class AddedEmail
+    [Migration("20250705114143_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -39,7 +39,7 @@ namespace Junior.Infrastructure.Migrations
                     b.ToTable("Chats");
                 });
 
-            modelBuilder.Entity("Junior.Domain.Models.ChatMember", b =>
+            modelBuilder.Entity("Junior.Domain.Models.Member", b =>
                 {
                     b.Property<long>("ChatId")
                         .HasColumnType("bigint");
@@ -74,7 +74,7 @@ namespace Junior.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("Junior.Domain.Models.ChatMember", b =>
+            modelBuilder.Entity("Junior.Domain.Models.Member", b =>
                 {
                     b.HasOne("Junior.Domain.Models.Chat", "Chat")
                         .WithMany("Members")
@@ -90,22 +90,22 @@ namespace Junior.Infrastructure.Migrations
 
                     b.OwnsOne("Junior.Domain.ValueObjects.Penis", "Penis", b1 =>
                         {
-                            b1.Property<long>("ChatMemberChatId")
+                            b1.Property<long>("MemberChatId")
                                 .HasColumnType("bigint");
 
-                            b1.Property<long>("ChatMemberUserId")
+                            b1.Property<long>("MemberUserId")
                                 .HasColumnType("bigint");
 
                             b1.Property<int>("Size")
                                 .HasColumnType("integer")
                                 .HasColumnName("Penis_Size");
 
-                            b1.HasKey("ChatMemberChatId", "ChatMemberUserId");
+                            b1.HasKey("MemberChatId", "MemberUserId");
 
                             b1.ToTable("ChatMembers");
 
                             b1.WithOwner()
-                                .HasForeignKey("ChatMemberChatId", "ChatMemberUserId");
+                                .HasForeignKey("MemberChatId", "MemberUserId");
                         });
 
                     b.Navigation("Chat");

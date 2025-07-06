@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace Junior.Application.Interfaces;
+namespace Junior.Application.Services;
 
 public interface IBackgroundTaskQueue
 {

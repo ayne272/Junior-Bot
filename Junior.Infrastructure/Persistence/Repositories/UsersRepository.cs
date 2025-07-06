@@ -1,4 +1,4 @@
-﻿using Junior.Application.Interfaces;
+﻿using Junior.Application.Persistence.Repositories;
 using Junior.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -25,6 +25,11 @@ public class UsersRepository(ApplicationDbContext dbContext) : IUsersRepository
             .Include(u => u.ChatMemberships)
             .ThenInclude(m => m.Chat)
             .FirstOrDefaultAsync(u => u.Id == id);
+    }
+
+    public void Update(User user)
+    {
+        dbContext.Users.Update(user);
     }
 }
 

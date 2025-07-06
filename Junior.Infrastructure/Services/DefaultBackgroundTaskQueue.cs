@@ -1,4 +1,4 @@
-﻿using Junior.Application.Interfaces;
+﻿using Junior.Application.Services;
 using MediatR;
 using System.Threading.Channels;
 

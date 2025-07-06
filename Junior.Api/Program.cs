@@ -1,4 +1,7 @@
-using Junior.Application.Interfaces;
+using Junior.Application.Persistence;
+using Junior.Application.Persistence.Repositories;
+using Junior.Application.Services;
+using Junior.Application.Markers;
 using Junior.Infrastructure.Persistence;
 using Junior.Infrastructure.Persistence.Repositories;
 using Junior.Infrastructure.Services;
@@ -32,11 +35,8 @@ services.AddHostedService<QueuedHostedService>();
 
 var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
-{
-    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    await dbContext.Database.MigrateAsync();
-}
-
 app.MapControllers();
 app.Run();
+
+//
+public partial class Program { }

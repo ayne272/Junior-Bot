@@ -1,4 +1,4 @@
-﻿using Junior.Application.Interfaces;
+﻿using Junior.Application.Persistence.Repositories;
 using Junior.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -28,5 +28,9 @@ public class ChatsRepository(ApplicationDbContext dbContext) : IChatsRepository
             .ThenInclude(m => m.User)
             .FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
     }
-}
 
+    public void UpdateAsync(Chat chat)
+    {
+        dbContext.Chats.Update(chat);
+    }
+}

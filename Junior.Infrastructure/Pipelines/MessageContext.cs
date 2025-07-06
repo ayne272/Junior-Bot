@@ -1,6 +1,6 @@
 ﻿using VkNet.Model;
 
-namespace Junior.Application.Pipelines.Context;
+namespace Junior.Infrastructure.Pipelines;
 
 public class MessageContext
 {
